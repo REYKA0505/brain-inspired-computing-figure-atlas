@@ -12,6 +12,7 @@ import time
 import urllib.error
 import urllib.request
 from datetime import date
+from hashlib import sha256
 from pathlib import Path
 from string import Template
 from subprocess import run
@@ -24,6 +25,7 @@ DATA_DIR = ROOT / "data"
 DOCS_DIR = ROOT / "docs"
 MANIFEST = DATA_DIR / "sources.json"
 CURATED = DATA_DIR / "curated-figures.json"
+RESOURCES = DATA_DIR / "resources.json"
 CC_BY = "https://creativecommons.org/licenses/by/4.0/"
 FOCUS_TOPIC = "类脑计算与模型"
 USER_AGENT = "ResearchFigureReferenceGallery/1.0 (educational local collection)"
@@ -57,13 +59,53 @@ SELECTED = {
 }
 
 TYPE_PATTERNS = {
-    "示意图 / 方法": r"\b(schematic|illustrat(?:ion|ed)|diagram|workflow|pipeline|framework|experimental (?:design|setup|paradigm))\b",
-    "网络 / 连接组": r"\b(network|connectome|connectivity|graph|connectomic|neuronal circuit)\b",
-    "曲线 / 时间序列": r"\b(time (?:course|series)|trace|trajector\w*|dynamics|temporal|over time|response curve)\b",
-    "热图 / 矩阵": r"\b(heat\s?map|matrix|matrices|correlation map)\b",
-    "散点 / 降维": r"\b(scatter\s?plot|scatter plot|embedding|principal component|umap|t-sne|dimensionality reduction)\b",
-    "显微 / 脑成像": r"\b(microscop\w*|imaging|fluorescen\w*|mri|confocal|brain images|stain\w*)\b",
-    "统计 / 分布": r"\b(box ?plots?|violin plots?|bar plots?|histograms?|distributions?|statistical|quantification)\b",
+    "示意图 / 方法": (
+        r"\b(?:schematics?|illustrat(?:ions?|ed)|(?:block |circuit )?diagrams?|workflows?|pipelines?|framework|"
+        r"experimental (?:design|set[ -]?up|paradigm|protocol)|(?:protocol|procedure) for training|"
+        r"(?:chip|circuit|hardware|system|model|network|GNN|neuromorphic) architectures?|"
+        r"conceptual (?:model|circuit|framework|diagram)|qualitative sketch|"
+        r"(?:memristor|crossbar) (?:array|circuit) (?:layout|design)|"
+        r"overview of (?:the )?(?:experiment|method|model|architecture|system|workflow)\w*)\b"
+    ),
+    "网络 / 连接组": (
+        r"\b(?:network|(?:structural|functional|synthetic) networks|connectomes?|connectivity|graph|"
+        r"(?:directed|weighted|bipartite) graphs|connectomic|neuron(?:al)? circuits?|"
+        r"synaptic wiring|wiring diagrams?|circuit (?:topology|connectivity)|neuropil[-–]neuropil projections?)\b"
+    ),
+    "曲线 / 时间序列": (
+        r"\b(?:time[ -](?:courses?|series)|traces?|trajector(?:y|ies)|dynamics|temporal|over time|"
+        r"as a function of time|line plots?|(?:response|learning|psychometric|neurometric|tuning) curves?|"
+        r"(?:solid|dashed|dotted) curves? represent|spike trains?|raster plots?|(?:spike|event) rasters?|"
+        r"firing rates?|spike rate (?:traces?|time[ -]courses?|over time)|"
+        r"membrane potentials?|voltage time[ -]courses?|waveforms?|phase portraits?|(?:strange |chaotic )?attractors?|"
+        r"bifurcation (?:diagrams?|plots?|curves?)|peri[- ]?stimulus time histograms?|PSTHs?)\b"
+    ),
+    "热图 / 矩阵": (
+        r"\b(?:heat[ -]?maps?|(?<!extracellular )(?:matrix|matrices)|"
+        r"correlation maps?|spectrograms?|time[ -]frequency (?:maps?|plots?)|"
+        r"(?:firing |spike )?rate maps|colou?red tiles represent)\b"
+    ),
+    "散点 / 降维": (
+        r"\b(?:scatter[ -]?plots?|embeddings?|principal components?|PCA|UMAPs?|t[-‐‑– ]SNE|"
+        r"dimensionality reduction|(?:neural|low[ -]dimensional|latent) manifolds?|manifold (?:learning|embeddings?)|"
+        r"(?:state|latent|phase)[ -]space (?:plots?|projections?|trajectories)|latent[ -]spaces?)\b"
+    ),
+    "显微 / 脑成像": (
+        r"\b(?:microscop\w*|micrographs?|imaging|fluorescen\w*|[fd]?MRI|confocal|brain images|stain\w*|"
+        r"(?:two|2)[-‐‑ ]photon(?:s| microscopy| imaging)?|calcium (?:imaging|fluorescence)|"
+        r"electron (?:microscopy|micrographs?)|histolog(?:y|ical sections?)|immunofluorescen\w*|epifluorescen\w*|"
+        r"anatomical (?:images?|maps?|sections?|reconstructions?)|tractography (?:atlas|atlases|maps?)|"
+        r"(?:sagittal|coronal|brain) slices|Swanson (?:flat )?maps)\b"
+    ),
+    "统计 / 分布": (
+        r"\b(?:box[ -]?plots?|box[- ]and[- ]whisker(?:s| plots?)?|violin plots?|bar (?:plots?|charts?|graphs?)|"
+        r"(?:error bars?|bars (?:show|represent|indicate) the mean)|histograms?|distributions?|statistical|quantification|"
+        r"interquartile range|cumulative distribution functions?|(?:probability|prob\.)\s*density(?: functions?)?|"
+        r"kernel density (?:estimates?|plots?)|receiver operating characteristic|(?-i:ROC)|"
+        r"(?:mean|average) (?:test|classification) accuracy|"
+        r"(?:accuracy|effect[ -]size) comparisons?|comparison of (?:test |classification )?accurac(?:y|ies)|"
+        r"comparison of effect sizes)\b"
+    ),
 }
 
 # Exclude figures with indications of third-party artwork or a separate reuse credit.
@@ -74,6 +116,11 @@ EXTERNAL_CREDIT = re.compile(
     re.IGNORECASE,
 )
 XLINK = "{http://www.w3.org/1999/xlink}href"
+
+
+def figure_tags(caption, figure_title=""):
+    text = f"{caption}\n{figure_title}"
+    return [tag for tag, pattern in TYPE_PATTERNS.items() if re.search(pattern, text, re.I)]
 
 
 def get(url: str, attempts: int = 3) -> bytes:
@@ -158,7 +205,7 @@ def article(category: str, pmcid: str):
         if graphic is None:
             continue
         figure_title = words(caption.find("title")) or caption_text[:180]
-        tags = [label for label, pattern in TYPE_PATTERNS.items() if re.search(pattern, caption_text, re.I)]
+        tags = figure_tags(caption_text, figure_title)
         filename = re.sub(r"[^A-Za-z0-9_.-]", "_", f"{pmcid}-{fig_id}") + ".webp"
         results.append({
             "id": f"{pmcid}-{fig_id}", "category": category, "paper": title,
@@ -230,32 +277,168 @@ def save_image(figure):
     return figure
 
 
-def curated_figures():
-    if not CURATED.exists():
+def read_json(path, expected_type):
+    def reject_constant(token):
+        raise ValueError(f"{token} is not valid JSON")
+
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"), parse_constant=reject_constant)
+    except (OSError, ValueError) as exc:
+        raise ValueError(f"{path.name}: {exc}") from exc
+    if not isinstance(data, expected_type):
+        raise ValueError(f"{path.name}: expected a JSON {expected_type.__name__}")
+    return data
+
+
+def nonempty_string(value):
+    return isinstance(value, str) and bool(value.strip())
+
+
+def require_https(url, location):
+    if isinstance(url, str) and url.startswith("https://") and not re.search(r"\s", url):
+        try:
+            if urlsplit(url).hostname:
+                return
+        except ValueError:
+            pass
+    raise ValueError(f"{location}: expected an HTTPS URL, got {url!r}")
+
+
+def validate_figure(figure, location):
+    if not isinstance(figure, dict):
+        raise ValueError(f"{location}: expected a figure object")
+    location = f"{location} ({figure.get('id')!r})"
+    for field in ("id", "paper", "label", "caption", "doi"):
+        if not nonempty_string(figure.get(field)):
+            raise ValueError(f"{location}: {field} must be a non-empty string")
+    if not re.fullmatch(r"[A-Za-z0-9._-]+", figure["id"]):
+        raise ValueError(f"{location}: invalid figure ID")
+    category = figure.get("category")
+    if not isinstance(category, str) or category not in SELECTED:
+        raise ValueError(f"{location}: unknown category {category!r}")
+    if figure.get("license") != CC_BY:
+        raise ValueError(f"{location}: license must be {CC_BY}")
+    tags = figure.get("tags")
+    if not isinstance(tags, list):
+        raise ValueError(f"{location}: tags must be a list")
+    seen = set()
+    for tag in tags:
+        if not isinstance(tag, str) or tag not in TYPE_PATTERNS:
+            raise ValueError(f"{location}: invalid tag {tag!r}")
+        if tag in seen:
+            raise ValueError(f"{location}: duplicate tag {tag!r}")
+        seen.add(tag)
+    for field in ("original", "paper_url", "doi_url"):
+        require_https(figure.get(field), f"{location}.{field}")
+    if "license_evidence" in figure:
+        require_https(figure["license_evidence"], f"{location}.license_evidence")
+
+
+def curated_figures(*, required=False):
+    if not required and not CURATED.exists():
         return []
     figures = []
     seen = set()
-    for paper in json.loads(CURATED.read_text(encoding="utf-8")):
+    for index, paper in enumerate(read_json(CURATED, list)):
+        if not isinstance(paper, dict) or not nonempty_string(paper.get("source_id")):
+            raise ValueError(f"{CURATED.name}[{index}]: expected a paper with a non-empty source_id")
+        source_id = paper["source_id"]
+        items = paper.get("figures")
+        if not isinstance(items, list):
+            raise ValueError(f"{CURATED.name} ({source_id}): figures must be a list")
         metadata = {key: value for key, value in paper.items() if key not in ("source_id", "figures")}
-        if metadata["category"] not in SELECTED or metadata["license"] != CC_BY:
-            raise ValueError(f"Invalid topic or license for {paper['source_id']}")
-        for item in paper["figures"]:
-            figure_id = f"{paper['source_id']}-{item['id']}"
-            if figure_id in seen or not re.fullmatch(r"[A-Za-z0-9._-]+", figure_id):
-                raise ValueError(f"Invalid or duplicate figure ID: {figure_id}")
-            if any(urlsplit(url).scheme != "https" for url in (
-                metadata["license_evidence"], item["paper_url"], item["original"],
-            )):
-                raise ValueError(f"Expected HTTPS attribution and image URLs: {figure_id}")
-            seen.add(figure_id)
-            figures.append({
+        category = metadata.get("category")
+        if not isinstance(category, str) or category not in SELECTED or metadata.get("license") != CC_BY:
+            raise ValueError(f"{CURATED.name} ({source_id}): invalid topic or license")
+        for index, item in enumerate(items):
+            if not isinstance(item, dict) or not nonempty_string(item.get("id")):
+                raise ValueError(f"{CURATED.name} ({source_id}).figures[{index}]: expected a non-empty id")
+            figure_id = f"{source_id}-{item['id']}"
+            if figure_id in seen:
+                raise ValueError(f"{CURATED.name}: duplicate figure ID {figure_id}")
+            figure = {
                 **metadata, **item,
                 "id": figure_id,
                 "curated": True,
                 "image": (IMAGE_PATH / f"{figure_id}.webp").as_posix(),
-                "doi_url": f"https://doi.org/{metadata['doi']}",
-            })
+            }
+            figure.setdefault("doi_url", f"https://doi.org/{figure.get('doi', '')}")
+            validate_figure(figure, CURATED.name)
+            seen.add(figure_id)
+            figures.append(figure)
     return figures
+
+
+def validate_resource_urls(value, location):
+    if isinstance(value, list):
+        for index, item in enumerate(value):
+            validate_resource_urls(item, f"{location}[{index}]")
+    elif isinstance(value, dict):
+        for key, item in value.items():
+            if key == "url":
+                require_https(item, f"{location}.url")
+            else:
+                validate_resource_urls(item, f"{location}.{key}")
+    elif isinstance(value, str):
+        for url in re.findall(r"""\b[a-zA-Z][a-zA-Z\d+.-]*://[^\s<>"']+""", value):
+            require_https(url, location)
+
+
+def check_manifests():
+    data = read_json(MANIFEST, dict)
+    curated = curated_figures(required=True)
+    resources = read_json(RESOURCES, list)
+    validate_resource_urls(resources, RESOURCES.name)
+
+    figures = data.get("figures")
+    if not isinstance(figures, list):
+        raise ValueError(f"{MANIFEST.name}: figures must be a list")
+    by_id = {}
+    by_citation = {}
+    previews = set()
+    for index, figure in enumerate(figures):
+        validate_figure(figure, f"{MANIFEST.name}.figures[{index}]")
+        figure_id = figure["id"]
+        if figure_id in by_id:
+            raise ValueError(f"{MANIFEST.name}: duplicate figure ID {figure_id}")
+        citation = (figure["doi"].lower(), figure["label"].lower())
+        if citation in by_citation:
+            raise ValueError(
+                f"{MANIFEST.name}: duplicate DOI and label {citation!r} "
+                f"for {by_citation[citation]} and {figure_id}"
+            )
+        by_id[figure_id] = figure
+        by_citation[citation] = figure_id
+
+        image = figure.get("image")
+        if not nonempty_string(image):
+            raise ValueError(f"{MANIFEST.name} ({figure_id}): image must be a non-empty path")
+        path = ROOT / image
+        if "\0" in image:
+            raise ValueError(f"{MANIFEST.name} ({figure_id}): invalid preview path {image!r}")
+        if not path.is_file():
+            raise ValueError(f"{MANIFEST.name} ({figure_id}): missing preview {image}")
+        if webp_preview_size(path) is None:
+            raise ValueError(f"{MANIFEST.name} ({figure_id}): invalid WebP dimensions in {image}")
+        previews.add(path.resolve())
+
+    for figure in curated:
+        figure_id = figure["id"]
+        source = by_id.get(figure_id)
+        if source is None:
+            raise ValueError(f"{CURATED.name}: {figure_id} is missing from {MANIFEST.name}")
+        for field in ("category", "doi", "label", "tags"):
+            if source[field] != figure[field]:
+                raise ValueError(f"{figure_id}: {field} differs between {CURATED.name} and {MANIFEST.name}")
+
+    orphans = sorted(
+        path.relative_to(ROOT).as_posix()
+        for path in (ROOT / IMAGE_PATH).rglob("*")
+        if path.suffix.lower() == ".webp" and path.is_file() and path.resolve() not in previews
+    )
+    if orphans:
+        raise ValueError(f"Orphan WebP previews: {', '.join(orphans)}")
+    print(f"Validated {len(figures)} source figures, {len(curated)} curated figures, and resource URLs.")
 
 
 def webp_preview_size(path):
@@ -297,6 +480,19 @@ def write_gallery_views(data):
         "window.GALLERY_DATA.image_sizes = " + json.dumps(preview_sizes(figures), separators=(",", ":")) + ";\n",
         encoding="utf-8",
     )
+    versions = {
+        asset: sha256((ROOT / asset).read_bytes()).hexdigest()[:8]
+        for asset in ("assets/gallery.css", "data/figures.js", "assets/gallery.js")
+    }
+    index = ROOT / "index.html"
+    page = index.read_text(encoding="utf-8")
+    for asset, version in versions.items():
+        page = re.sub(
+            rf'((?:href|src)="{re.escape(asset)})(?:\?v=[^"#]*)?"',
+            rf'\1?v={version}"',
+            page,
+        )
+    index.write_text(page, encoding="utf-8")
     wall_dir = DOCS_DIR / "topics"
     wall_dir.mkdir(parents=True, exist_ok=True)
     links = []
@@ -336,7 +532,7 @@ def write_gallery_views(data):
         "", "[来源清单](../data/sources.json)记录每张图例的 DOI、图号、图注、原图链接及文章级许可。", "",
     ]
     (DOCS_DIR / "index.md").write_text("\n".join(lines), encoding="utf-8")
-    write_resources(figures)
+    write_resources(figures, versions["assets/gallery.css"])
     write_local_gallery()
 
 
@@ -347,8 +543,7 @@ def resource_text(parts, as_html):
             text.append(html.escape(part) if as_html else part)
             continue
         link = part["url"]
-        if urlsplit(link).scheme != "https":
-            raise ValueError(f"Expected HTTPS resource URL: {link}")
+        require_https(link, RESOURCES.name)
         label = part["label"]
         if as_html:
             icon = '<svg class="icon" aria-hidden="true"><use href="#icon-link"/></svg>'
@@ -358,8 +553,8 @@ def resource_text(parts, as_html):
     return "".join(text)
 
 
-def write_resources(figures):
-    groups = json.loads((DATA_DIR / "resources.json").read_text(encoding="utf-8"))
+def write_resources(figures, css_version):
+    groups = read_json(RESOURCES, list)
     markdown = [
         "# 科研图片资源索引", "",
         "收录可浏览或检索科研论文图、学术图例及科研插画的网站与图集。资源类型不同，具体内容和许可请查看各自页面。", "",
@@ -406,6 +601,7 @@ def write_resources(figures):
     (DOCS_DIR / "resources.md").write_text("\n".join(markdown), encoding="utf-8")
     template = Template((ROOT / "tools/resources.template.html").read_text(encoding="utf-8"))
     (ROOT / "resources.html").write_text(template.substitute(
+        css_version=css_version,
         menu="\n          ".join(menu), sections="\n\n".join(sections), topics="\n            ".join(topics),
     ), encoding="utf-8")
 
@@ -510,9 +706,16 @@ def write_snapshot(figures, selected):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--check", action="store_true", help="Validate the checked-in manifests and previews offline.")
     modes.add_argument("--from-manifest", action="store_true", help="Rebuild the gallery and walls offline from data/sources.json.")
     modes.add_argument("--update-curated", action="store_true", help="Add the selected figures from data/curated-figures.json to the existing snapshot.")
     args = parser.parse_args()
+    if args.check:
+        try:
+            check_manifests()
+        except ValueError as exc:
+            parser.exit(1, f"Validation failed: {exc}\n")
+        return
     if args.from_manifest:
         data = json.loads(MANIFEST.read_text(encoding="utf-8"))
         for figure in data["figures"]:
@@ -521,7 +724,10 @@ def main():
     elif args.update_curated:
         existing = json.loads(MANIFEST.read_text(encoding="utf-8"))["figures"]
         recorded = json.loads((DATA_DIR / "collection-log.json").read_text(encoding="utf-8"))
-        curated = curated_figures()
+        try:
+            curated = curated_figures()
+        except ValueError as exc:
+            parser.exit(1, f"Invalid curated figures: {exc}\n")
         download_images(curated, [])
         data = write_snapshot(merge_curated(existing, curated), recorded["selected"])
     else:

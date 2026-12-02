@@ -168,8 +168,8 @@
         "figure_title": "A closed-path test of surrogate gradients",
         "caption": "Figure 5: SG are not gradients. (A) Heat map of the network output while moving along two random directions in the parameter space of the example network with step activation (top) and sigmoid activation (bottom) (see Fig. 4 A). The circles indicate a closed integration path through parameter space, starting at the arrowhead. (B) Integral values of SD as a function of the angle along the closed circular path shown in (A). Different shades of yellow correspond to different values of βSG. The blue lines correspond to the actual output of the network with step activation function (solid) or sigmoid activation (dashed). The integrated actual derivative of the network with sigmoid activation matches the output (dashed line) and is thus not visible in the plot. (C) Absolute difference between actual loss value and integrated SD as function of the number of integration steps. The numerical integrals converge to finite values. Thus the observed difference is not an artifact of the numerical integration.",
         "tags": [
-          "热图 / 矩阵",
-          "曲线 / 时间序列"
+          "曲线 / 时间序列",
+          "热图 / 矩阵"
         ],
         "original": "https://arxiv.org/html/2404.14964v3/05_SG_are_not_grad_of_loss.png",
         "paper_url": "https://arxiv.org/html/2404.14964v3#S4.F5"
@@ -435,8 +435,8 @@
         "figure_title": "EM Dataset",
         "caption": "Figure 4. EM Dataset. a) Top view of EM dataset (gray) registered with the in vivo 2-photon structural dataset (vasculature in red and GCaMP in green). Area borders calculated from calcium imaging are shown as black lines (VISp, primary visual cortex; VISrl, rostro lateral visual cortex; VISal anterolateral visual cortex; VISlm lateromedial visual cortex). The two portions of the dataset are separated by a dashed line. b) Top view of small region showing the quality of the fine alignment and its robustness to large folds shown in “c” (link to dataset: https://ngl.microns-explorer.org/#!gs://microns-static-links/mm3/data_fig/4b.json). d) Montage of a single section showing the coverage from pia to white matter and across 3 different cortical regions. e) Example of a single tile from the section in ”d” with dashed squares representing the location in f - h. f-g) examples of excitatory synapses indicated with arrowheads (link to f in dataset: https://ngl.microns-explorer.org/#!gs://microns-static-links/mm3/data_fig/4f.json; link to g in dataset:https://ngl.microns-explorer.org/#!gs://microns-static-links/mm3/data_fig/4g.json) h) examples of inhibitory synapse indicated with arrowhead (link to h in dataset: https://ngl.microns-explorer.org/#!gs://microns-static-links/mm3/data_fig/4h.json).",
         "tags": [
-          "显微 / 脑成像",
-          "网络 / 连接组"
+          "网络 / 连接组",
+          "显微 / 脑成像"
         ],
         "original": "https://xaqlab.com/wp-content/uploads/2021/08/Minnie-primary-citation-manuscript_submitted.pdf#page=10",
         "paper_url": "https://www.biorxiv.org/content/10.1101/2021.07.28.454025v2.full#F4",
@@ -492,8 +492,8 @@
         "figure_title": "Improvements in spatial detail through upsampling",
         "caption": "Figure 3. Improvements in spatial detail through upsampling. A, Comparison of approaches. For an example coronal slice in Subject 1, we compare the non-upsampled 1.8-mm preparation of the data (left), the upsampled 1-mm preparation (right), and a post-hoc upsampled version of the 1.8-mm results (middle). Two quantities are shown: mean signal intensity and variance explained by an ON-OFF GLM model. B, Zoomed view of white rectangle marked in panel A. C, Profile view of blue dotted horizontal line marked in panel B. Error bars in the bottom plot indicate ± 1 SEM across sessions. D, Timecourse estimates for voxels marked by blue arrows in panel C. Each trace corresponds to an estimate of the hemodynamic timecourse for a single voxel in one NSD scan session.",
         "tags": [
-          "显微 / 脑成像",
-          "曲线 / 时间序列"
+          "曲线 / 时间序列",
+          "显微 / 脑成像"
         ],
         "original": "https://static1.squarespace.com/static/529e96c6e4b02dbe8c63d032/t/6064f99b56e52f692eba4e3d/1617230246415/Allen_massive_2021.pdf#page=8",
         "paper_url": "https://www.biorxiv.org/content/10.1101/2021.02.22.432340v1.full#F3",
@@ -534,8 +534,8 @@
         "figure_title": "Prediction of brain activity using a brain-optimized neural network",
         "caption": "Figure 8. Prediction of brain activity using a brain-optimized neural network. We used encoding models (Naselaris et al., 2011) to predict voxel activity in V1–hV4. NSD betas were divided into a training set and validation set, and the accuracy of different encoding models was quantified as the voxel-wise correlation between model predictions and responses observed in the validation set. A, Performance as a function of amount of training data used. Models include an encoding model based on AlexNet which is a task-optimized neural network (blue); encoding models based on GNet which is a brain-optimized neural network trained using data from single subjects (orange) or data from multiple subjects (red); and a V1-like control model based on Gabor filters (purple). Error bars reflect one standard deviation across results obtained from different bootstrap samples of the data. B, Detailed view of the performance of the multi-subject GNet model for a representative subject. C, Surface maps depicting spatial distribution of validation accuracy for the multi-subject GNet model.",
         "tags": [
-          "显微 / 脑成像",
-          "散点 / 降维"
+          "散点 / 降维",
+          "显微 / 脑成像"
         ],
         "original": "https://static1.squarespace.com/static/529e96c6e4b02dbe8c63d032/t/6064f99b56e52f692eba4e3d/1617230246415/Allen_massive_2021.pdf#page=16",
         "paper_url": "https://www.biorxiv.org/content/10.1101/2021.02.22.432340v1.full#F8",
@@ -813,9 +813,10 @@
         "figure_title": "Identification and classification of MeTu neurons in the AVP.",
         "caption": "Identification and classification of MeTu neurons in the AVP.a, Diagram of the D. melanogaster central brain, emphasizing the AVP. Important regions are darker grey, including the medulla, AOTU, bulb and ellipsoid body (the former three have counterparts in both hemispheres). The three crucial neurons of the AVP are MeTu (purple), TuBu (yellow) and ER (cyan). b, All MeTu (n = 453 left; n = 441 right), TuBu (n = 75 left; n = 75 right) and visual ER (n = 116 left; n = 116 right) neurons. c, Left, synapse plots of TuBu (left) and MeTu (middle) neurons in the posterior lateral (red), posterior central (blue), anterior (green) and medial (yellow) region of the AOTUsu. Right, renders of TuBu in the AOTUsu_R (top) and MeTu in the AOTUsu_R (middle) and ME_R (bottom) with the same regional colours as the synapse plots on the left. Coordinates: A, anterior; R, lateral side of the right hemisphere; P, posterior; V, ventral. d, Synaptic weight matrices of MeTu type (top) or MeTu subtype (bottom) to TuBu type connectivity (right hemisphere). e, All neurons of types MeTu1 (far left), MeTu2 (left middle), MeTu3 (right middle) and MeTu4 (far right). f, UMAPs of all MeTu neurons with identified upstream partners on the basis of the synaptic weight of both the top five medulla input neuron types and AOTU output neuron types (top), or just the top five medulla input types (bottom) (see Methods for details). Groupings are generally consistent with MeTu1–MeTu4 groups in the main text, except MeTu3a neurons, which are closer to MeTu2 neurons (because of the similar polarization input) than other MeTu3 neurons. g, Synaptic weight matrix of all MeTu neurons with identified upstream partners (columns) and their AOTU output partners (red top rows) and top five medulla input types (teal bottom rows). Dendrogram branches and column labels are colour-coded according to MeTu. See Supplementary Data 1h,i for analyses with entire MeTu neurons.",
         "tags": [
-          "连接组",
-          "视觉",
-          "脑区"
+          "示意图 / 方法",
+          "网络 / 连接组",
+          "热图 / 矩阵",
+          "散点 / 降维"
         ],
         "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11446847/#Fig1",
         "original": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2957/11446847/62c723f9642f/41586_2024_7967_Fig1_HTML.jpg"
@@ -840,9 +841,9 @@
         "figure_title": "The Drosophila color space and experimental methods.",
         "caption": "The Drosophila color space and experimental methods.a, Relative spectral sensitivity of opsins expressed in the fruit fly retina; data from ref. 48 fit with the equation from ref. 49. b, Fly color space defined by the photon captures q of Rh3, Rh4, Rh5 and Rh6 opsins. The luminance of a color is defined as the sum of opsin captures (∑iqi). c, Fly chromatic hyperplane defined by restricting the luminance to a constant value. In the chromatic hyperplane, there are four vertices, one for each opsin, six edges between pairs of opsins and four faces connecting three opsins. The gray box indicates the gamut of fly colors accurately reproducible with our stimulation system. Within the chromatic plane, the saturation of a color is defined as the distance of the stimulus from the fly’s effective white point (that is, the center of the tetrahedron). The hue of a color is defined by the angular direction of the color vector stretching from the white central point to a particular stimulus point. d, 2D projection of the fly color space onto the two color-opponent components: (Rh5 + Rh6) − (Rh3 + Rh4) and (Rh4 + Rh5) − (Rh3 + Rh6). e, Two-photon imaging setup. The fly is secured facing the LED setup, and LED sources are combined using a custom color mixer to form a single collimated full-field beam. D, deep UV; U, UV; V, violet; B, blue; L, lime; O, orange. f, Schematic of the fruit fly color circuit indicating the imaging fields used to record photoreceptors and interneurons in the medulla and Tm neurons in the lobula. g, Example dF/F traces of single regions of interest (ROIs; gray traces) in response to the neuron’s preferred stimulus. The black line indicates the mean response. a.u., arbitrary units.Source data",
         "tags": [
-          "视觉",
-          "示意图",
-          "曲线"
+          "示意图 / 方法",
+          "曲线 / 时间序列",
+          "显微 / 脑成像"
         ],
         "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11537989/#Fig1",
         "original": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/048b/11537989/691117f96347/41593_2024_1640_Fig1_HTML.jpg"
@@ -867,9 +868,10 @@
         "figure_title": "果蝇蘑菇体突触连接",
         "caption": "Preferential connectivity between olfactory PNs and three classes of KCs. (A) The connectivity matrix of PN-to-KC synapses derived from the hemibrain dataset (32) exhibits an L-shaped configuration. PNs originating from individual glomeruli were categorized into three clusters based on their connection preferences in (B). The color coding indicates the number of uniglomerular PNs connected to a particular KC. Note the hybrid pattern in which the PN cluster 3 projects to all KC classes (divergent) whereas PN cluster 1 projects predominantly to γ KC (convergent) (figs. S6 and S7) (B) Connection preferences indicated by the Gi score between a KC class (i = γ, α′/β′, or α/β) and PNs from a particular glomerulus (see Materials and Methods). The glomeruli are ordered by the Gγ score. Dashed lines indicate the range of Gγ scores of the shuffled results between −2 and 2. “#” indicates food-responsive glomeruli (22). “*” indicates pheromone-attractive glomeruli for a female fly (69). (C) Frequency distribution of PN numbers received by each individual neuron in three KC classes (see more details in fig. S2). (D) Analysis of global input preferences revealed by PCA on the PN-to-KC connection matrix after global shuffling of upstream PNs for individual KCs within the same class (refer to fig. S9 for detailed information). The color indicates the shuffled ratio of each KC class.",
         "tags": [
-          "热图",
-          "分布",
-          "神经环路"
+          "网络 / 连接组",
+          "热图 / 矩阵",
+          "散点 / 降维",
+          "统计 / 分布"
         ],
         "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12124391/#F1",
         "original": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9d6d/12124391/1ce040d62fd0/sciadv.adq9893-f1.jpg"
@@ -880,9 +882,9 @@
         "figure_title": "蘑菇体神经元连接的空间分布",
         "caption": "Preferential spatial connectivity between PN clusters and KC classes. (A and B) Spatial distribution of neurites and PN-to-KC synapses from each PN cluster (A) and KC class (B) shown by color code. AL, antennal lobe; LH, lateral horn; CA, calyx. (C) Quantitative spatial distribution of PN neurites. The dorsal/ventral (D/V) compartments are separated by the red dashed line in (A). (D) Distribution similarity between presynapse and postsynapse in PN-to-KC connections compared with shuffled data (n = 30, error bars: ± SD). (E) Correlation between the distribution similarity of PN-to-KC synapses and their input connection weight ratio (see Materials and Methods; fig. S2E) quantified by the difference between the real network and shuffled networks, as shown by the linear regression plot (r2 = 0.96, P < 0.001). (F) Analysis of local input preferences quantified by PCA after local random shuffling of KC claw inputs. Colors indicate different shuffling radii (refer to fig. S20 for detailed information). (G) Correlation of spatial innervation preference between each glomerulus and each PN cluster by the comparison between the real network and shuffled networks (see Materials and Methods), as shown by the linear regression plot (for the comparison between CA and LH, r2 = 0.61, P < 0.001; for the comparison between CA and AL, r2 = 0.45, P < 0.001).",
         "tags": [
-          "神经环路",
-          "脑区",
-          "统计"
+          "网络 / 连接组",
+          "散点 / 降维",
+          "统计 / 分布"
         ],
         "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12124391/#F2",
         "original": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/9d6d/12124391/eafe72b2622b/sciadv.adq9893-f2.jpg"
@@ -907,8 +909,8 @@
         "figure_title": "Class, family, type and cell.",
         "caption": "Class, family, type and cell.a, Families in the columnar class. C, centrifugal; L, lamina monopolar; Lawf, lamina wide-field; Mi, medulla intrinsic; R, receptor; T1–T5, T neuron; Tm, transmedullary; TmY, transmedullary Y; Tlp, translobula plate; Y, Y neuron. b, Families in the interneuron class. Serpentine medulla (Sm) is new. Dm, distal medulla; Lai, lamina intrinsic; Li, lobula intrinsic, LPi, lobula plate intrinsic; Pm, proximal medulla. c, Families in the cross-neuropil tangential and amacrine classes. For tangential families, axon and dendrite are distinguished graphically. All are new except for Lat and Am1. LLPt, lobula–lobula plate tangential; LMt, lobula–medulla tangential; LMa, lobula medulla amacrine; Lat, lamina tangential; MLt, medulla–lobula tangential; PDt, proximal to distal medulla tangential. A, anterior; L, lateral; M, medial; P, posterior. d, Cell types are ordered by the number of proofread cells in each type, starting with the most numerous types. Additional details are provided in Extended Data Tables 1 and 2. e, The numbers of families (left), types (middle) and cells (right) in each class. f, The numbers of types (left) and cells (right) in each neuropil-defined family. Bold font indicates families that are entirely new, or almost entirely new. MLLPa, medulla lobula lobula plate amacrine, is a synonym for Am1. g, The number of types versus the number of cells in a type. The x axis denotes type size (log-scale), and the y axis shows the number of types with matching size. The peak near 800 consists of the numerous types—those with approximately the same cardinality as the ommatidia of the compound eye.",
         "tags": [
-          "神经元",
-          "连接组"
+          "网络 / 连接组",
+          "统计 / 分布"
         ],
         "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11446827/#Fig1",
         "original": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/90b0/11446827/0470f7cbe070/41586_2024_7981_Fig1_HTML.jpg"
@@ -932,8 +934,8 @@
         "figure_title": "Imperfect Correspondence between Structural and Functional Connectivity",
         "caption": "Figure 1. Imperfect Correspondence between Structural and Functional Connectivity. Despite considerable overlap, structure and function diverge both locally and globally. (A) Due to the sparse nature of structural connectivity, most functional connections are not supported by an underlying structural connection. Models of higher-order interactions are therefore necessary to make predictions about most functional connections. (B) In cases where a corresponding structural connection exists, there is a correlation between structural and functional connection weights, but these correlations are typically between R = 0.3 and R = 0.7. This means that even for this small class of connections, direct structural connectivity optimistically explains no more than 50% of the variance in functional connectivity. (C) Structure and function continue to diverge at the mesoscopic scale. Community detection for structural and functional networks typically yields different solutions; functional communities (resting state networks) tend to encompass spatially distributed systems with perceptual, cognitive, and affective relevance, while structural networks tend to be more spatially constrained.",
         "tags": [
-          "脑网络",
-          "示意图"
+          "示意图 / 方法",
+          "网络 / 连接组"
         ],
         "paper_url": "https://www.sciencedirect.com/science/article/pii/S1364661320300267",
         "original": "https://ars.els-cdn.com/content/image/1-s2.0-S1364661320300267-gr1.jpg"
@@ -944,8 +946,8 @@
         "figure_title": "Models of Higher-Order Interactions",
         "caption": "Figure 2. Models of Higher-Order Interactions. Due to the poor direct correspondence between structural and functional connectivity, multiple models of higher-order interactions have been proposed to translate structure to function. These models entail varying assumptions and complexity. Statistical models attempt to assign weights or loadings to structural, and in some cases, functional connections, to maximize correlations between network modalities [41,42]. Communication models embody one or more signaling mechanisms, ranging between those that are fully centralized (routing) or fully decentralized (diffusion) [37,43–45]. Biophysical models simulate patterns of synchrony among biologically realistic neuronal populations, thereby directly generating spontaneous or stimulation-induced activity [46–49].",
         "tags": [
-          "脑网络",
-          "示意图"
+          "示意图 / 方法",
+          "网络 / 连接组"
         ],
         "paper_url": "https://www.sciencedirect.com/science/article/pii/S1364661320300267",
         "original": "https://ars.els-cdn.com/content/image/1-s2.0-S1364661320300267-gr2.jpg"
@@ -970,9 +972,9 @@
         "figure_title": "神经元参数扰动与放电类型",
         "caption": "“Noise” perturbation protocol and neuronal resilience to conductance variations. (A) 2D schematic of the channel conductance perturbation protocol (Bottom Middle, shaded in yellow). x and y represent different types of ion channels. In each trial, all channel conductances of a parent model were simultaneously varied by random values (details in Materials and Methods). Each parent model (n = 1,292) generated new m child models after m-trial perturbations. Example firing patterns in child models include tonic spiking (child 1), bursting (child 2), aperiodic spiking (child 3), depolarization block (db, child 4), and non-spiking (child 100). (B) Histogram of the ratio of child models that are rebound bursters for each parent model, when models undergo different ranges of random channel conductance variations, ±10%, ±50%, and ±100% from left to right.",
         "tags": [
-          "神经元",
-          "时间序列",
-          "分布"
+          "示意图 / 方法",
+          "曲线 / 时间序列",
+          "统计 / 分布"
         ],
         "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9974411/#fig02",
         "original": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/f3b7/9974411/b771c5704c31/pnas.2219049120fig02.jpg"
@@ -996,8 +998,8 @@
         "figure_title": "Representative synthetic and empirical connectomes",
         "caption": "Representative synthetic (a) and empirical (b) connectomes used for algorithm testing. (a) The random network, initially with reciprocity r_b = 0.07, is shown after adjusting its reciprocity to r = 1.0. Small-world and modular networks are originally symmetric. Illustrated connectomes display the adjacency matrices after adjusting their reciprocity to r_b = 1.0 using Algorithm 1. (c) Community structures identified in two networks with clear modular organization. (d) Human connectome (Human-struct-scale125) with initial reciprocity, r_b = 1.0 (fully symmetric), shown alongside representations with adjusted reciprocity values, r_b = [0.1, 0.3, 0.5, 0.7, 0.9], from left to right.",
         "tags": [
-          "矩阵",
-          "网络结构"
+          "网络 / 连接组",
+          "热图 / 矩阵"
         ],
         "paper_url": "https://pubs.aip.org/aip/cha/article/36/2/023116/3378596/Controlling-reciprocity-in-binary-and-weighted#f1",
         "original": "https://pubs.aip.org/view-large/figure/93034509/023116_1_5.0304136.figures.online.f1.jpg",
@@ -1010,9 +1012,9 @@
         "figure_title": "Functional implications of controlling reciprocity",
         "caption": "Functional implications of controlling reciprocity. Change in the eigenspectrum of adjacency matrices as their reciprocity is adjusted from r_b = 0 to r_b = 1.0 using Algorithm 1 (binary). The top panel shows how eigenvalues are arranged in the complex plane, while the bottom panel provides a zoomed-in view. Distributions of real and imaginary components at various degrees of reciprocity were calculated from data collected in 50 trials for each setting.",
         "tags": [
-          "散点",
-          "分布",
-          "网络"
+          "网络 / 连接组",
+          "散点 / 降维",
+          "统计 / 分布"
         ],
         "paper_url": "https://pubs.aip.org/aip/cha/article/36/2/023116/3378596/Controlling-reciprocity-in-binary-and-weighted#f2",
         "original": "https://pubs.aip.org/view-large/figure/93034515/023116_1_5.0304136.figures.online.f2.jpg",
@@ -1039,9 +1041,9 @@
         "figure_title": "单任务循环网络的共享固定点",
         "caption": "Single-task network shared fixed points across task periods. a, Left: noisy fixation, stimulus (modality 1 and modality 2) and rule input time series (overlayed without noise for clarity). Noise was used during training, and analyses were performed on running the network without noise. Vertical lines divide task periods: context, stimulus, memory and response. Right: targets (thick lines) overlaid with outputs of a trained network (thin lines). Stim, stimulus task period. b, Fraction variance explained in each task period by top two PCs of neural state trajectories for 1,024 stimulus conditions from every other task period (left). We performed PCA on task period Y and then calculated how much variance it explained on task period X. Right: top 11 PCs of neural state trajectories for 1,024 stimulus conditions from each task period. c–f, State space plots for single-task network performing MemoryPro during context (c), stimulus (d), memory (e) and response (f) task periods. State trajectories and fixed points projected onto the first two PCs defined by state trajectories during the memory period on the x and y axes and the output weight vector (from Wout) associated with cosθstimulus on the z axis. We visualized fixed point locations for θstimulus = 0 (black dots) in all subpanels of Fig. 1 and additionally plotted state trajectories for other stimulus conditions (see 'Fixed points' in Methods for further details on fixed point identification). State trajectories (colored lines) are colored according to stimulus orientation with θstimulus = 0 highlighted in red, starting from ‘x’ and ending with ‘▴’. g, Interpolation between inputs for memory (α = 0) and response (α = 1) periods. Middle: fixed points for 20 intermediate α values (x axis) projected into top two memory period PCs (as in c–f) (y and z axes) with memory α = 0 (left) and response α = 1 (right) fixed points and trajectories. h, Fixed points for input interpolation between memory (blue) and response (yellow) inputs. State trajectories are colored according to stimulus orientation. Same axes as c–f. All subpanels were generated from the same network with hyperparameters: 256 units, softplus activation, diagonal initialization.",
         "tags": [
-          "神经网络",
-          "降维",
-          "轨迹"
+          "网络 / 连接组",
+          "曲线 / 时间序列",
+          "散点 / 降维"
         ],
         "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11239504/#Fig1",
         "original": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/f7cd/11239504/7ca3499abc23/41593_2024_1668_Fig1_HTML.jpg"
@@ -1066,9 +1068,8 @@
         "figure_title": "Trajectory’s latent space across hidden layers",
         "caption": "Figure 1: Trajectory’s latent space becomes more complex as the input passes through hidden layers.",
         "tags": [
-          "动力学",
-          "轨迹",
-          "降维"
+          "曲线 / 时间序列",
+          "散点 / 降维"
         ],
         "paper_url": "https://arxiv.org/html/2006.04439v4#S4.F1",
         "original": "https://arxiv.org/html/2006.04439v4/traj_ffn.png"
@@ -1093,9 +1094,10 @@
         "figure_title": "初级视觉皮层大规模模型",
         "caption": "V1 model of (1). (A) The model consists of four classes of neurons on five layers. It comes together with a model for LGN, which transforms visual inputs into input currents to neurons in the V1 model. The LGN model receives visual input from an oval in the central part of an image (1). (B) The model contains one excitatory and three inhibitory neuron classes. Each dot denotes the position of a neuron. (C) The data-based base connection probabilities of (1) depend on the cell class to which the presynaptic (row labels) and postsynaptic neuron (column labels) belongs. White grid cells denote unknown values. (D) The base connection probability from (C) is multiplied according to (1) for any given pair of neurons by an exponentially decaying factor that depends on the lateral distance between them. Note that the illustrations in (A), (C), and (D) were created by us and derived from the publicly available data provided in (1). (E) Spike outputs of two randomly selected neurons from the V1 model for 10 trials with the same input (a trial of visual change detection task for natural images), using the noise model of (1). (F) Same as in (E) but for the version of the data-driven noise model with s = q = 2 that we used as default-noise model during testing. It causes substantially larger trial-to-trial variability.",
         "tags": [
-          "视觉",
-          "网络结构",
-          "参数"
+          "示意图 / 方法",
+          "网络 / 连接组",
+          "曲线 / 时间序列",
+          "热图 / 矩阵"
         ],
         "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9629744/#F1",
         "original": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e23a/9629744/8dc0debe0c5a/sciadv.abq7592-f1.jpg"
@@ -1106,8 +1108,7 @@
         "figure_title": "视觉皮层模型的任务与输入",
         "caption": "Illustration of the readout convention and the five visual processing tasks for which the V1 model was trained. (A) The visual stimuli for all five tasks were presented to the LGN model. Separate competing pools of pyramidal cells on L5 were chosen as readout neurons for each task. (B to E) Schematic diagrams and timings of five visual tasks (Materials and Methods). (B) In the fine orientation discrimination task, the network received a drifting grating with an orientation very close to 45°, and neurons in the corresponding readout pool had to fire if the orientation was larger than 45∘. (C) For the image classification task, the network received a handwritten sample of a digit from 0 to 9 from MNIST dataset, and the corresponding one of the 10 readout pools for this task had to fire stronger than the others (two samples for digits 7 and 6 are shown). (D) For the visual change detection task, a long sequence of images was presented, with gray screens in between. A corresponding readout pool had to become active during the response window if the most recent image differed from the preceding one. Both natural images and static gratings were used. (E) In the evidence accumulation task, seven cues were presented sequentially, and after a delay, a corresponding readout pool had to indicate through stronger firing whether most cues had been presented on the left or the right.",
         "tags": [
-          "模型架构",
-          "视觉任务"
+          "示意图 / 方法"
         ],
         "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9629744/#F2",
         "original": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/e23a/9629744/c818e99faa87/sciadv.abq7592-f2.jpg"
@@ -1132,8 +1133,8 @@
         "figure_title": "Simple rules can specify networks",
         "caption": "Simple rules can specify networks. (A) A very simple nearest-neighbor wiring rule. (B) A somewhat more complex rule (“only connect to nearest neighbors of opposite color”) leads to a more complex network. (C) Network specification through a genomic bottleneck. The input to the genomic network (“g-network”) is a pair of neurons (pre- and postsynaptic) specified by binary strings. Each neuron has a unique label, consisting of a unique binary string. The two binary labels are passed through the g-network, which assigns the strength of the connection between the two neurons in the “p-network.” Because the number of parameters in the g-network is smaller than the number of parameters in the p-network, the g-network is effectively compressing the p-network. (D) G-networks seek to discover p-networks that both solve the problem well and are compressible.",
         "tags": [
-          "网络结构",
-          "概念图"
+          "示意图 / 方法",
+          "网络 / 连接组"
         ],
         "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11420173/#fig01",
         "original": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/563e/11420173/92d7b7d2b9ee/pnas.2409160121fig01.jpg"
@@ -1158,8 +1159,8 @@
         "figure_title": "Neural Developmental Program approach for growing neural network",
         "caption": "Figure 1: Neural Developmental Program approach for growing neural network. Each node state s is represented as an embedding vector. During the information aggregation phase, the graph propagates each node state s to its neighbors for n steps. Based on the updated nodes embedding \\hat{s}_{t+n}, the replication model —implemented as a MLP— determines which nodes will grow new nodes. Finally, if the target network is not unweighted, another MLP estimates the edge weights of each pair of nodes based on their concatenated embeddings; otherwise, edges are assigned a unitary weight. The resulting network is evaluated through an objective function, i.e. solving a task or having certain topological properties. The \\mathcal{NDP} is a distributed model that operates purely on local information.",
         "tags": [
-          "流程",
-          "网络结构"
+          "示意图 / 方法",
+          "网络 / 连接组"
         ],
         "paper_url": "https://arxiv.org/html/2307.08197v1#S0.F1",
         "original": "https://arxiv.org/pdf/2307.08197v1#page=2",
@@ -1193,8 +1194,8 @@
         "figure_title": "Imaging the brain of adult behaving flies using light field microscopy.",
         "caption": "Imaging the brain of adult behaving flies using light field microscopy.A) Experimental setup. The fly is head fixed, and its tarsi are touching a ball. The light from the brain’s fluorescence goes through the objective, the microscope tube lens, a microlens array, and relay lenses onto the sensor of a high-speed sCMOS camera. Another camera in front of the fly records its behavior. B) Example of a light field deconvolution (fly’s genotype: nsyb-Gal4, UAS-ArcLight). Top: 2D light field image acquired in 5 ms—one camera acquisition period—with a 20x NA 1.0 objective. Bottom: anterior and posterior views (slightly tilted sideways) of the computationally reconstructed volume. 3D bar is 90 x 30 x 30 microns. See also S1–S3 Figs. NA, numerical aperture; nysb-Gal4, nSynaptobrevin-Gal4; sCMOS, scientific complementary metal-oxide-semiconductor.",
         "tags": [
-          "实验装置",
-          "成像"
+          "示意图 / 方法",
+          "显微 / 脑成像"
         ],
         "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6395010/#pbio.2006732.g001",
         "original": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2979/6395010/11bef44ac1db/pbio.2006732.g001.jpg"
@@ -1205,8 +1206,7 @@
         "figure_title": "Z-stack slices of the 3D map for all the components extracted using PCA/ICA.",
         "caption": "Z-stack slices of the 3D map for all the components extracted using PCA/ICA.The maps from calcium activity (GCaMP6f) are compared with the maps obtained with an activity-independent fluorophore (GFP). Different colors are assigned randomly to different components. Note that the slice depth is larger when it is farther from the middle of the brain (see Methods section). See S10 and S11 Figs for maps aligned to an anatomical template and S12 Fig for examples of individual artifactual components. GCaMP6f data can be found on CNCRS.org (http://dx.doi.org/10.6080/K01J97ZN). CNCRS, Collaborative Research in Computational Neuroscience; GFP, green fluorescent protein; ICA, independent component analysis; PCA, principal component analysis.",
         "tags": [
-          "显微",
-          "果蝇"
+          "显微 / 脑成像"
         ],
         "paper_url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6395010/#pbio.2006732.g003",
         "original": "https://cdn.ncbi.nlm.nih.gov/pmc/blobs/2979/6395010/816e36dded94/pbio.2006732.g003.jpg"

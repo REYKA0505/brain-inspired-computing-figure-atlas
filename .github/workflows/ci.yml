@@ -1,0 +1,24 @@
+name: Gallery CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Validate and rebuild the gallery
+        run: |
+          python3 tools/build_gallery.py --check
+          python3 tools/build_gallery.py --from-manifest
+          git diff --exit-code
+          git diff --check
