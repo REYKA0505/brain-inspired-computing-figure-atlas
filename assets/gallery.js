@@ -13,7 +13,6 @@
   const imageSizes = { ...data.image_sizes, ...data.local_image_sizes };
   const imagePath = figure => `${data.image_prefix ?? ''}${figure.image}`;
   const workKey = figure => (figure.doi || figure.paper).toLowerCase();
-  const pageSize = 24;
   const dialog = byId('detail');
   const resultsTitle = byId('results-title');
   const search = byId('search');
@@ -24,6 +23,8 @@
   const activeFilters = byId('active-filters');
   const chipTemplate = byId('filter-chip').content.firstElementChild;
   const sort = byId('sort');
+  const pageSizeControl = byId('page-size');
+  const pageSizePreference = 'neuro-atlas-page-size';
   const reset = byId('reset');
   const grid = byId('grid');
   const layoutButtons = document.querySelectorAll('.layout-switch button');
@@ -50,6 +51,7 @@
   let page = 1;
   let detailFigure;
   let detailIndex = -1;
+  const pageSize = () => pageSizeControl.value === 'all' ? Math.max(results.length, 1) : Number(pageSizeControl.value);
 
   const searchable = figures.map(figure => ({
     figure,
@@ -258,13 +260,14 @@
   }
 
   function renderPage() {
-    const offset = (page - 1) * pageSize;
-    const cards = results.slice(offset, offset + pageSize).map(makeCard);
+    const size = pageSize();
+    const offset = (page - 1) * size;
+    const cards = results.slice(offset, offset + size).map(makeCard);
     masonryObserver.disconnect();
     grid.replaceChildren(...cards);
     packMasonry();
     for (const card of cards) masonryObserver.observe(card);
-    const pageCount = Math.ceil(results.length / pageSize);
+    const pageCount = Math.ceil(results.length / size);
     byId('pager').hidden = pageCount < 2;
     byId('page-count').textContent = `${page} / ${pageCount}`;
     previousPage.disabled = page === 1;
@@ -314,7 +317,7 @@
     bookmarksToggle.setAttribute('aria-pressed', bookmarksOnly);
     notice.textContent = bookmarksOnly && !bookmarkCount ? '尚未收藏图例。' : '没有符合当前条件的图例。';
     renderActiveFilters();
-    page = keepPage ? Math.min(page, Math.max(1, Math.ceil(results.length / pageSize))) : 1;
+    page = keepPage ? Math.min(page, Math.max(1, Math.ceil(results.length / pageSize()))) : 1;
     renderPage();
     if (dialog.open) updateDetailNavigation();
     syncUrl();
@@ -475,6 +478,15 @@
 
   search.addEventListener('input', applyFilters);
   for (const control of [type, journal, sort]) control.addEventListener('change', applyFilters);
+  pageSizeControl.addEventListener('change', () => {
+    page = 1;
+    try {
+      localStorage.setItem(pageSizePreference, pageSizeControl.value);
+    } catch {
+      // Storage is optional for offline browsing.
+    }
+    renderPage();
+  });
   bookmarksToggle.addEventListener('click', () => {
     bookmarksOnly = !bookmarksOnly;
     applyFilters();
@@ -541,6 +553,12 @@
     if ([...control.options].some(option => option.value === requested)) control.value = requested;
   }
   bookmarksOnly = ['1', 'true'].includes(params.get('bookmarks'));
+  try {
+    const saved = localStorage.getItem(pageSizePreference);
+    if ([...pageSizeControl.options].some(option => option.value === saved)) pageSizeControl.value = saved;
+  } catch {
+    // Use the default page size when storage is unavailable.
+  }
   try {
     if (localStorage.getItem(layoutPreference) === 'grid') setLayout('grid');
   } catch {

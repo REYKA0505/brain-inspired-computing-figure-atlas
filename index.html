@@ -7,7 +7,7 @@
   <title>类脑计算科研图谱</title>
   <link rel="stylesheet" href="assets/gallery.css?v=f5bccdcf">
   <script defer src="data/figures.js?v=22c53043"></script>
-  <script defer src="assets/gallery.js?v=eb0f4665"></script>
+  <script defer src="assets/gallery.js?v=b9040e47"></script>
 </head>
 <body>
   <!-- Lucide icons, see assets/icon-licenses.txt. -->
@@ -104,6 +104,12 @@
             <option value="curated">整理顺序</option>
             <option value="recent">较新论文</option>
             <option value="oldest">较早论文</option>
+          </select></label>
+          <label class="sort-control"><span>每页</span><select id="page-size" aria-label="每页显示数量">
+            <option value="24">24 张</option>
+            <option value="48" selected>48 张</option>
+            <option value="96">96 张</option>
+            <option value="all">全部</option>
           </select></label>
           <div class="layout-switch" role="group" aria-label="图墙布局">
             <button type="button" data-layout="masonry" aria-pressed="true" aria-label="瀑布流" title="瀑布流">
